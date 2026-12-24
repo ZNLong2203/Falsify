@@ -157,7 +157,7 @@ export function ScalingCanvas({
           {revealed ? "Overlay: Your Rule vs Reality" : "Your Bet Prediction"}
         </text>
         <text x="330" y="45" className="fill-[#4A4A55] font-mono-num text-[11px]">
-          {`Predicted: ${studentArea.toFixed(1)} m² (${studentLabel.length > 20 ? `${studentLabel.slice(0, 19)}…` : studentLabel})`}
+          {`Predicted: ${studentArea.toFixed(1)} m²${studentLabel ? ` (${studentLabel.length > 14 ? `${studentLabel.slice(0, 13)}…` : studentLabel})` : ""}`}
         </text>
 
         {/* Emerald True background (only when revealed) */}
