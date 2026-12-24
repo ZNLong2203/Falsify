@@ -71,16 +71,16 @@ export function BayesCanvas({ params, studentEval, truthEval, isDivergent }: Can
         {/* Legend below matrix */}
         <g transform="translate(24, 236)">
           <circle cx="6" cy="6" r="4.5" fill="#0F8A65" />
-          <text x="16" y="10" className="fill-[#0F8A65] text-[10px] font-semibold">
+          <text x="15" y="10" className="fill-[#0F8A65] text-[10px] font-semibold">
             True + ({truePos})
           </text>
-          <circle cx="98" cy="6" r="4.5" fill="#DC2626" />
-          <text x="108" y="10" className="fill-[#DC2626] text-[10px] font-semibold">
+          <circle cx="94" cy="6" r="4.5" fill="#DC2626" />
+          <text x="103" y="10" className="fill-[#DC2626] text-[10px] font-semibold">
             False Alarm ({falsePos})
           </text>
-          <circle cx="212" cy="6" r="4.5" fill="#E4E0D8" />
-          <text x="222" y="10" className="fill-[#70707C] text-[10px]">
-            Tested Negative
+          <circle cx="204" cy="6" r="4.5" fill="#E4E0D8" />
+          <text x="213" y="10" className="fill-[#70707C] text-[10px]">
+            Negative ({Math.max(0, population - truePos - falsePos)})
           </text>
         </g>
 

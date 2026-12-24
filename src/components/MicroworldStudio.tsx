@@ -335,7 +335,7 @@ export function MicroworldStudio({
     <div className="space-y-4">
       {/* Optional Guided Judge Demo Banner */}
       {demoBanner && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F4C1A5] bg-[#FFF2EA] px-4 py-3 text-xs text-[#7C2D12]">
+        <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#F4C1A5] bg-[#FFF2EA] px-4 py-3 text-xs text-[#7C2D12] sm:flex-row sm:items-center">
           <div className="flex items-start gap-2.5">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D95D24]" />
             <div>
@@ -347,7 +347,7 @@ export function MicroworldStudio({
             <button
               type="button"
               onClick={onDismissDemoBanner}
-              className="rounded-md border border-[#F4C1A5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#9A3412] hover:bg-[#FFEDD5]"
+              className="shrink-0 rounded-md border border-[#F4C1A5] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#9A3412] hover:bg-[#FFEDD5]"
             >
               Dismiss
             </button>
@@ -679,11 +679,16 @@ export function MicroworldStudio({
 
             {/* Free-form English or Formula box */}
             <div className="rounded-xl border border-[#E4E0D8] bg-[#FCFBF8] p-3">
-              <label className="text-[11px] font-semibold uppercase tracking-wide text-[#4A4A55]">
+              <label
+                htmlFor="custom-rule-input"
+                className="text-[11px] font-semibold uppercase tracking-wide text-[#4A4A55]"
+              >
                 Or write your own rule / formula
               </label>
               <div className="mt-1.5 flex gap-2">
                 <input
+                  id="custom-rule-input"
+                  name="customRule"
                   type="text"
                   value={naturalText}
                   onChange={(e) => setNaturalText(e.target.value)}

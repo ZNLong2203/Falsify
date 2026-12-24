@@ -107,7 +107,9 @@ export function HeaderBar({
             <span className="font-mono-num font-semibold text-[#D95D24]">
               {illusionsCaught}
             </span>
-            <span className="text-[#70707C]">traps caught</span>
+            <span className="text-[#70707C]">
+              {illusionsCaught === 1 ? "trap caught" : "traps caught"}
+            </span>
           </div>
 
           <button

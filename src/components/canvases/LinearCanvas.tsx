@@ -33,8 +33,10 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
     if (Number.isFinite(t)) ys.push(t);
     if (Number.isFinite(s)) ys.push(s);
   }
-  const yMin = Math.floor(Math.min(...ys) / 2) * 2 - 1;
-  const yMax = Math.ceil(Math.max(...ys) / 2) * 2 + 1;
+  const rawSpan = Math.max(Math.max(...ys) - Math.min(...ys), 8);
+  const yStep = rawSpan > 24 ? 6 : rawSpan > 14 ? 4 : 2;
+  const yMin = Math.floor(Math.min(...ys) / yStep) * yStep;
+  const yMax = Math.ceil(Math.max(...ys) / yStep) * yStep;
 
   const mapX = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * (width - padL - padR);
   const mapY = (y: number) => height - padB - ((y - yMin) / Math.max(yMax - yMin, 1)) * (height - padT - padB);
@@ -59,7 +61,10 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
   const pyTruth = mapY(focusTruthY);
   const pyStudent = mapY(focusStudentY);
 
-  const yTicks = 5;
+  const yTickValues: number[] = [];
+  for (let v = yMin; v <= yMax; v += yStep) {
+    yTickValues.push(v);
+  }
 
   return (
     <div className="w-full">
@@ -96,19 +101,18 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
           );
         })}
 
-        {Array.from({ length: yTicks + 1 }).map((_, i) => {
-          const yVal = yMin + (i / yTicks) * (yMax - yMin);
+        {yTickValues.map((yVal) => {
           const sy = mapY(yVal);
           return (
-            <g key={`y-${i}`}>
+            <g key={`y-${yVal}`}>
               <line
                 x1={padL}
                 y1={sy}
                 x2={width - padR}
                 y2={sy}
-                stroke={Math.abs(yVal) < 0.3 ? "#16161A" : "#E8E3D9"}
-                strokeOpacity={Math.abs(yVal) < 0.3 ? 0.35 : 0.8}
-                strokeWidth={Math.abs(yVal) < 0.3 ? 1.5 : 1}
+                stroke={yVal === 0 ? "#16161A" : "#E8E3D9"}
+                strokeOpacity={yVal === 0 ? 0.35 : 0.8}
+                strokeWidth={yVal === 0 ? 1.5 : 1}
               />
               <text
                 x={padL - 8}
@@ -116,7 +120,7 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
                 textAnchor="end"
                 className="fill-[#70707C] font-mono-num text-[10px]"
               >
-                {Math.round(yVal)}
+                {yVal}
               </text>
             </g>
           );

@@ -33,7 +33,7 @@ export function KnowledgeGraphView({ graphState, onLaunchMicroworld }: Knowledge
     const s = graphState[id];
     if (s?.verified) return { fill: "#E9F7F2", stroke: "#0F8A65", text: "#0F8A65", badge: "Verified" };
     if (s?.illusionCaught) return { fill: "#FEF2F2", stroke: "#DC2626", text: "#DC2626", badge: "Illusion Caught" };
-    if (s && s.structuralMastery > 0) return { fill: "#FFF2EA", stroke: "#D95D24", text: "#D95D24", badge: "In Progress" };
+    if (s && s.structuralMastery > 0) return { fill: "#ECFEFF", stroke: "#0E7490", text: "#0E7490", badge: "In Progress" };
     return { fill: "#FFFFFF", stroke: "#CEC8BC", text: "#4A4A55", badge: "Unverified" };
   };
 
@@ -133,7 +133,16 @@ export function KnowledgeGraphView({ graphState, onLaunchMicroworld }: Knowledge
                   key={node.id}
                   transform={`translate(${node.x - 88}, ${node.y - 31})`}
                   onClick={() => setSelectedId(node.id)}
-                  className="cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedId(node.id);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${node.title} (${s?.structuralMastery ?? 0}% mastery, ${col.badge})`}
+                  className="cursor-pointer outline-none focus-visible:opacity-90"
                 >
                   <rect
                     width="176"
@@ -147,7 +156,7 @@ export function KnowledgeGraphView({ graphState, onLaunchMicroworld }: Knowledge
                     {node.shortTitle}
                   </text>
                   <text x="12" y="36" className="fill-[#70707C] font-mono-num text-[9.5px]">
-                    {node.invariant.slice(0, 24)}
+                    {node.invariant}
                   </text>
                   {/* Tiny mastery bar */}
                   <rect x="12" y="46" width="110" height="5" rx={3} fill="#E8E3D9" />
@@ -173,10 +182,13 @@ export function KnowledgeGraphView({ graphState, onLaunchMicroworld }: Knowledge
               <span className="h-2.5 w-2.5 rounded-full bg-[#0F8A65]" /> Verified Invariant
             </span>
             <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#0E7490]" /> In Progress
+            </span>
+            <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" /> Illusion Caught
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D95D24]" /> Active / Root-Cause Trace
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D95D24]" /> Root-Cause Trace
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full border border-[#CEC8BC] bg-white" /> Unverified

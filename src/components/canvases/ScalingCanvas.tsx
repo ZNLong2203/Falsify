@@ -42,8 +42,8 @@ export function ScalingCanvas({
         aria-label="Split-reality area scaling visualization"
       >
         {/* Reality panel (left) */}
-        <text x="56" y="28" className="fill-[#0F8A65] text-[12px] font-semibold uppercase tracking-wider">
-          Reality (True Area = k² · A₀)
+        <text x="56" y="28" className="fill-[#0F8A65] text-[12px] font-semibold tracking-wide">
+          REALITY (True Area = k² · A₀)
         </text>
         <text x="56" y="45" className="fill-[#4A4A55] font-mono-num text-[11px]">
           {truthArea.toFixed(1)} m² ({(truthArea / A0).toFixed(1)}× base)

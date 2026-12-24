@@ -122,11 +122,26 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
           </text>
         )}
 
+        {/* Clash gap connector (drawn before text labels so it never strikes through copy) */}
+        {isDivergent && Math.abs(truthX - studentX) > 6 && (
+          <line
+            x1={truthX}
+            y1="94"
+            x2={studentX}
+            y2="162"
+            stroke="#DC2626"
+            strokeWidth={1.8}
+            strokeOpacity={0.65}
+            strokeDasharray="4 3"
+          />
+        )}
+
         {/* Track 2: Student Ghost Model (Amber) */}
-        <text x="24" y="138" className="fill-[#D95D24] text-[11px] font-semibold uppercase tracking-wider">
+        <rect x="20" y="124" width="234" height="19" rx={4} fill="#FCFBF8" fillOpacity={0.94} />
+        <text x="24" y="137" className="fill-[#D95D24] text-[11px] font-semibold uppercase tracking-wider">
           Your Rule (Ghost Prediction Track)
         </text>
-        <text x="576" y="138" textAnchor="end" className="fill-[#D95D24] font-mono-num text-[11px] font-semibold">
+        <text x="576" y="137" textAnchor="end" className="fill-[#D95D24] font-mono-num text-[11px] font-semibold">
           x = {studentPos.toFixed(1)} m
         </text>
         <line x1={trackLeft} y1="176" x2={trackRight} y2="176" stroke="#D95D24" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
@@ -154,10 +169,9 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
           Y
         </text>
 
-        {/* Clash gap connector */}
+        {/* Gap readout badge */}
         {isDivergent && Math.abs(truthX - studentX) > 6 && (
           <g>
-            <line x1={truthX} y1="98" x2={studentX} y2="158" stroke="#DC2626" strokeWidth={1.8} strokeDasharray="4 3" />
             <rect x="206" y="206" width="188" height="24" rx={6} fill="#FEF2F2" stroke="#FECACA" />
             <text
               x="300"
