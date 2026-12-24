@@ -1,8 +1,8 @@
 # Falsify
 
-> **Don't tell me I'm wrong. Break my mental model.**
+> **Break your mental model before the exam does.**
 
-**Falsify** is a neuro-symbolic learning diagnostic built for **ConstructEd 2026**. Instead of grading multiple-choice answers or wrapping an LLM chatbot that leaks solutions, Falsify asks learners to commit to a causal rule + confidence level, then **synthesizes the minimal adversarial counterexample** where their mental model visibly collapses against ground truth inside an interactive **Split-Reality Microworld**.
+**Falsify** is a neuro-symbolic learning diagnostic built for **ConstructEd 2026**. Instead of grading multiple-choice answers or wrapping an LLM chatbot that leaks solutions, Falsify guides learners through an uncluttered, interactive **4-Beat Loop (`1 Bet → 2 Clash → 3 Fix → 4 Prove`)** — keeping reality veiled until the student commits to a rule and confidence level, then **synthesizing the minimal adversarial counterexample** where their mental model visibly collapses inside a **Split-Reality Microworld**.
 
 ---
 
@@ -15,20 +15,22 @@ While U.S. high school GPAs have risen steadily (~3.17 in 2010 to ~3.38 in recen
 
 Multiple-choice misconception quizzes miss *how* students actually think, and easy textbook exercises create **Illusions of Competence** (e.g., ignoring base rates still gets the exact right answer when base rate = 50%; missing `½t²` still passes at `t = 2s`).
 
+*(Click **`Why?`** in the app header anytime to view the concise research brief without cluttering the student workspace.)*
+
 ---
 
-## Core Architecture
+## Core Architecture & Features
 
-1. **5 Interactive Split-Reality Microworlds** — Side-by-side **Your Rule (Amber dashed ghost)** vs **Reality (Emerald solid ground truth)** with **Textbook Trap ✓ / Counterexample ✗ / Free Explore** modes:
-   - **Bayesian Base-Rate Reasoning** (1,000-person natural-frequency matrix)
-   - **Area & Dimensional Scaling** (geometric unit-square tiling vs ghost prediction)
-   - **Newtonian Force & Motion** (playable dual-track Force Concept Inventory puck simulation)
-   - **Parallel DC Circuits** (animated conductance flow + live ammeter comparison)
-   - **Slope-Intercept Invariance** (interactive coordinate plane with divergence bars)
-2. **Formal Minimal Counterexample Synthesizer** (`src/lib/engine/synthesizer.ts`) — Scores failing inputs by `divergence × reversalBonus / (1 + 0.35 × complexity)` to find the simplest, most memorable breaking case while also exposing the **Right-Answer Trap** where flawed rules pass textbook checks.
-3. **Zero-Key Safe Math Parser + Optional AI SDK v6 Layer** — Recursive-descent expression parser (`src/lib/engine/safe-expr.ts`, zero `eval()` / `Function()`) runs locally with zero API keys. Optionally connects to OpenAI / Google Gemini / Vercel AI Gateway via AI SDK v6 (`Output.object`) to parse arbitrary English rules — while **counterexample truth is always computed deterministically in code**.
-4. **12-Node Causal Knowledge Graph** (`src/lib/engine/knowledge-graph.ts`) — Maps foundational invariants → microworlds → college-readiness capstones, with **Backwards Root-Cause Path** highlighting.
-5. **Reproducible Quantitative Evaluation Lab** (`src/lib/eval/benchmark.ts` + live UI tab) — Evaluates 15 synthetic misconception personas under realistic DINA-like slip (9–12%) and lucky-guess (8%) noise.
+1. **Progressive 4-Beat Interactive Labs (`Play Labs`)** — Zero text walls. A horizontal 5-paradox strip opens a calm 2-column exhibit with a **Reality-Locked mystery curtain** before Beat 1 submission:
+   - **The 90% Test Paradox** (*Bayesian Base-Rate Reasoning* — 1,000-person natural-frequency matrix)
+   - **Double-Size Pizza Paradox** (*Area & Dimensional Scaling* — geometric unit-square tiling vs ghost prediction)
+   - **Frictionless Ice Puck** (*Newtonian Force & Motion* — playable dual-track puck simulation)
+   - **The Extra-Bulb Paradox** (*Parallel DC Circuits* — animated conductance flow + live ammeter comparison)
+   - **The Crossing Lines Trap** (*Slope-Intercept Invariance* — interactive coordinate plane with divergence bars)
+2. **Formal Minimal Counterexample Synthesizer** (`src/lib/engine/synthesizer.ts`) — Scores failing inputs by `divergence × reversalBonus / (1 + 0.35 × complexity)` to find the simplest, most memorable breaking case while exposing the **Textbook Trap ✓** where flawed rules pass easy homework.
+3. **Zero-Key Safe Math Parser + 1-Click Formula Presets + Optional AI SDK v6 Layer** — Recursive-descent expression parser (`src/lib/engine/safe-expr.ts`, zero `eval()` / `Function()`) runs locally with zero API keys, paired with 1-click sample formula chips in every lab. Optionally connects to OpenAI / Google Gemini / Vercel AI Gateway via AI SDK v6 (`Output.object`) to parse arbitrary English rules — while **counterexample truth is always computed deterministically in code**.
+4. **12-Node Concept Map & Exportable Diagnostic Report** (`Concept Map`) — Maps foundational invariants → microworlds → college-readiness capstones, with **Backwards Root-Cause Path** highlighting and zero-PII **`Copy Summary` / `Export Report` (Markdown)** buttons.
+5. **Reproducible Quantitative Benchmarks (`Benchmarks`)** — Evaluates 15 synthetic misconception personas under realistic DINA-like slip (9–12%) and lucky-guess (8%) noise right in the browser or via `npm run eval`.
 
 ---
 
@@ -53,7 +55,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` and click **30s Judge Demo** in the top bar.
+Open `http://localhost:3000` and try **`The 90% Test Paradox`** — or click **`30s Demo`** in the header to jump straight into the clash.
 
 ### Verification Commands
 
@@ -68,7 +70,7 @@ npm run build       # Production Next.js build
 
 By default, Falsify requires **zero API keys**. To enable optional LLM parsing for free-form English rules:
 - Set `AI_GATEWAY_API_KEY` on the server, **or**
-- Click **0-Key Engine** in the app header to supply an in-memory BYOK OpenAI or Google Gemini key (never logged or saved to `localStorage`).
+- Click **`0-Key`** in the app header to supply an in-memory BYOK OpenAI or Google Gemini key (never logged or saved to `localStorage`).
 
 ---
 
@@ -81,6 +83,6 @@ By default, Falsify requires **zero API keys**. To enable optional LLM parsing f
 
 ---
 
-## License & Notes
+## Stack
 
 Built with Next.js 15, React 19, TypeScript, Tailwind CSS v4, Zod, Vitest, and Vercel AI SDK v6.

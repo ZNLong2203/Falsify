@@ -1,6 +1,6 @@
 # Falsify — Devpost Submission Write-Up (ConstructEd 2026)
 
-**Tagline:** *Don't tell me I'm wrong. Break my mental model.*
+**Tagline:** *Break your mental model before the exam does.*
 
 **Suggested Tracks:** App/Software Development · Machine Learning / AI Workflow  
 **Thematic Alignment:** Understand and Diagnose + Explain and Explore + Support and Empower
@@ -23,14 +23,14 @@ We asked: **Why do current diagnostic quizzes and AI tutors miss this?**
 
 ## What It Does — The Solution (25% Originality + 25% Execution)
 
-**Falsify** flips traditional tutoring on its head. Instead of handing out hints or grading MCQs, it acts as a **formal adversary for your misconceptions**:
+**Falsify** flips traditional tutoring on its head with a calm, Brilliant.org-inspired **4-Beat Interactive Lab (`1 Bet → 2 Clash → 3 Fix → 4 Prove`)** across **5 paradoxes** (*The 90% Test Paradox*, *Double-Size Pizza Paradox*, *Frictionless Ice Puck*, *The Extra-Bulb Paradox*, *The Crossing Lines Trap*):
 
-1. **State Your Rule + Confidence:** Pick a mental model or type your own formula / plain-English rule in one of **5 interactive microworlds** (*Bayesian Base-Rate Reasoning*, *Area & Dimensional Scaling*, *Newtonian Force & Motion*, *Parallel DC Circuits*, *Slope-Intercept Invariance*). Set your **pre-test confidence (0–100%)** to measure *Illusions of Competence*.
-2. **Minimal Adversarial Counterexample Synthesis:** Our deterministic symbolic engine exhaustively checks your rule against **100–192 verification cases**, flags any **Textbook Trap ✓** where your broken rule passes, and computes the **simplest, highest-contrast counterexample** where your model visibly breaks.
-3. **Split-Reality Interactive Simulation:** On screen, **Amber (Your Rule)** collides side-by-side with **Emerald (Reality)** — tiled geometric areas, dual-track animated physics pucks, animated parallel circuit flow, coordinate planes, and a 1,000-person natural-frequency Bayes matrix.
-4. **Repair & Transfer Verification:** Once your revised rule survives 100% of stress tests, Falsify unlocks a real-world **Transfer Challenge** (pizza pricing, deep-space coasting, home circuit breaker overload, AI fraud false-alarm rates) to prove deep understanding.
-5. **12-Node Causal Knowledge Graph:** Tracks mastery, illusions caught, and backwards root-cause prerequisite traces linking foundations → microworlds → college-readiness capstones (*Derivatives & Calculus*, *Systems Modeling*, *Statistical Inference*).
-6. **Live Evaluation Lab:** Run a reproducible, seeded 500-trial synthetic learner benchmark right in your browser (or via `npm run eval`).
+1. **1 · Bet (No Spoilers):** Students answer a plain-English hook question (formulas hidden unless toggled on, plus a collapsible custom rule box with **1-click sample formula chips**) and set their **confidence slider (10–100%)**. A **`Reality Locked`** mystery curtain veils ground truth until they commit.
+2. **2 · Clash (Watch It Break):** Falsify checks the rule against **100–192 verification cases**, flags any **Illusion of Competence** where confidence vastly outpaces survival rate, and computes the **simplest, highest-contrast counterexample** visually (Amber prediction vs Emerald reality). One click toggles **`See Why Homework Missed This ✓`** to reveal the textbook coincidence trap.
+3. **3 · Fix (Repair & Stress-Test):** Previously broken beliefs are visibly crossed out as **`Busted ✗`**. Learners revise their rule (or enter a custom formula) and click **`Test My Fix`** until **0 counterexamples** remain.
+4. **4 · Prove (Real-World Transfer):** Unlocks a novel-context **Transfer Challenge** (pizza pricing, deep-space coasting, home circuit breaker overload, AI fraud false-alarm rates). Passing marks **`Paradox Mastered ✓`** and advances cleanly to the next paradox.
+5. **Concept Map & Exportable Diagnostic Report:** A **12-node prerequisite ontology** (`Foundations → Interactive Labs → College Readiness Capstones`) highlights backwards root-cause paths and lets students/teachers click **`Copy Summary`** or **`Export Report`** for a zero-PII Markdown diagnostic summary.
+6. **Live Benchmarks (`Eval`):** Runs a reproducible, seeded 500-trial synthetic learner benchmark right inside the browser (or via `npm run eval`). Judges can also click **`Why?`** for the concise research brief or **`30s Demo`** to jump directly into the Bayes clash.
 
 ---
 
@@ -39,7 +39,7 @@ We asked: **Why do current diagnostic quizzes and AI tutors miss this?**
 - **Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Zod, Vitest, Vercel AI SDK v6.
 - **Zero-API-Key Deterministic Core:** Runs 100% instantaneously when judges open the app. A custom recursive-descent expression parser (`safe-expr.ts`) compiles learner formulas with **zero `eval()` / `Function()`**.
 - **Optional Hybrid AI Layer (`/api/analyze-rule`):** Supports Vercel AI Gateway or in-memory BYOK (OpenAI / Google Gemini) using AI SDK v6 `generateText` + `Output.object()` to translate arbitrary English rules into structured formulas — **always validated by `compileSafeExpr` and verified deterministically in code**.
-- **Custom Interactive SVG Canvases:** Zero heavy charting/physics bundle bloat; `46.8 kB` route bundle (`149 kB` First Load JS), crisp vector rendering on every screen size.
+- **Custom Interactive SVG Canvases:** Zero heavy charting/physics bundle bloat; `52.3 kB` route bundle (`155 kB` First Load JS), smooth animated transitions, crisp vector rendering on desktop and mobile (`390×844`).
 
 ---
 
@@ -56,10 +56,10 @@ We built a reproducible synthetic evaluation harness (`src/lib/eval/benchmark.ts
 - **6.6× higher exact misconception accuracy** than binary right/wrong probing.
 - **2.2× faster isolation** (1.41 vs. 3.12 probes).
 - Exposes **100%** of scaling and kinematics bugs that slip past textbook unit-scale/static-rest checks.
-- **Next Steps:** Author a teacher-facing JSON microworld pack builder (so educators can add custom subjects like chemistry equilibrium or macroeconomics in <15 minutes), run a 3-phase human A/B transfer pilot (detailed in `docs/EVALUATION.md`), and expand freehand step-level rule capture.
+- **Next Steps:** Author a teacher-facing JSON paradox pack builder (so educators can add custom subjects like chemistry equilibrium or macroeconomics in <15 minutes), run a 3-phase human A/B transfer pilot (detailed in `docs/EVALUATION.md`), and expand freehand step-level rule capture.
 
 ---
 
 ## AI Usage Disclosure
 
-In accordance with ConstructEd 2026 guidelines, we disclose that AI coding and research assistants (Antigravity / Gemini) were used to accelerate literature review, Devpost landscape research, code scaffolding, unit test authoring, and documentation drafting. All mathematical formulas, synthetic benchmark metrics, unit tests, production builds, and browser QA checks were executed and verified locally in this repository.
+In accordance with ConstructEd 2026 guidelines, we disclose that AI coding and research assistants (Antigravity / Gemini) were used to accelerate literature review, Devpost landscape research, code scaffolding, unit test authoring, documentation drafting, and promotional thumbnail artwork. All mathematical formulas, synthetic benchmark metrics, unit tests, production builds, and browser QA checks were executed and verified locally in this repository.
