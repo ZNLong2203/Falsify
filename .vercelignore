@@ -1,0 +1,6 @@
+private
+private/
+.git
+node_modules
+.next
+coverage
