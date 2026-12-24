@@ -85,6 +85,29 @@ const BEAT_STEPS: Array<{ id: StudioBeat; num: number; label: string }> = [
   { id: "transfer", num: 4, label: "Prove" },
 ];
 
+const SAMPLE_FORMULAS: Record<MicroworldId, Array<{ label: string; expr: string; kind: "bug" | "canonical" }>> = {
+  scaling: [
+    { label: "k * A0", expr: "k * A0", kind: "bug" },
+    { label: "k^2 * A0", expr: "k^2 * A0", kind: "canonical" },
+  ],
+  bayes: [
+    { label: "s", expr: "s", kind: "bug" },
+    { label: "Bayes %", expr: "100*s*p/(s*p+(100-c)*(100-p))", kind: "canonical" },
+  ],
+  kinematics: [
+    { label: "(F/m)*t", expr: "(F/m)*t", kind: "bug" },
+    { label: "v0*t + 0.5*(F/m)*t^2", expr: "v0*t + 0.5*(F/m)*t^2", kind: "canonical" },
+  ],
+  circuits: [
+    { label: "V/(R1+R2)", expr: "V/(R1+R2)", kind: "bug" },
+    { label: "V*(1/R1+1/R2)", expr: "V*(1/R1+1/R2)", kind: "canonical" },
+  ],
+  linear: [
+    { label: "m*x", expr: "m*x", kind: "bug" },
+    { label: "m*x + b", expr: "m*x + b", kind: "canonical" },
+  ],
+};
+
 function getDefaultParams(domain: DomainDefinition): Record<string, number> {
   const p: Record<string, number> = {};
   for (const def of domain.parameterDefs) {
@@ -263,8 +286,11 @@ export function MicroworldStudio({
     setViewMode("counterexample");
   };
 
-  const handleInterpretNaturalLanguage = async () => {
-    const trimmed = naturalText.trim();
+  const handleInterpretNaturalLanguage = async (overrideText?: string) => {
+    const trimmed = (overrideText ?? naturalText).trim();
+    if (overrideText !== undefined) {
+      setNaturalText(overrideText);
+    }
     if (!trimmed) {
       setParseError("Enter a rule in plain English or a formula using the variables listed.");
       return;
@@ -863,11 +889,30 @@ export function MicroworldStudio({
                         <button
                           type="button"
                           disabled={isAnalyzing}
-                          onClick={handleInterpretNaturalLanguage}
+                          onClick={() => handleInterpretNaturalLanguage()}
                           className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#16161A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2a2a32] disabled:opacity-60"
                         >
                           {isAnalyzing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Test"}
                         </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <span className="text-[10px] font-medium text-[#70707C]">Try:</span>
+                        {SAMPLE_FORMULAS[domain.id].map((preset) => (
+                          <button
+                            key={preset.expr}
+                            type="button"
+                            disabled={isAnalyzing}
+                            onClick={() => handleInterpretNaturalLanguage(preset.expr)}
+                            className={cn(
+                              "rounded-md border px-2 py-0.5 font-mono-num text-[10px] font-medium transition hover:shadow-sm disabled:opacity-60",
+                              preset.kind === "bug"
+                                ? "border-[#F4C1A5] bg-[#FFF2EA] text-[#D95D24]"
+                                : "border-[#A7DEC9] bg-[#E9F7F2] text-[#0F8A65]"
+                            )}
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
                       </div>
                       <p className="font-mono-num text-[10px] text-[#70707C]">
                         Vars: {domain.customFormulaVars.map((v) => v.name).join(", ")} · {aiSettings.enabled && aiSettings.apiKey ? "Hybrid AI" : "0-Key Parser"}
@@ -1128,11 +1173,30 @@ export function MicroworldStudio({
                     <button
                       type="button"
                       disabled={isAnalyzing}
-                      onClick={handleInterpretNaturalLanguage}
+                      onClick={() => handleInterpretNaturalLanguage()}
                       className="rounded-lg border border-[#E4E0D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#16161A] hover:bg-[#F1EDE5]"
                     >
                       {isAnalyzing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Check"}
                     </button>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-medium text-[#70707C]">Quick test:</span>
+                    {SAMPLE_FORMULAS[domain.id].map((preset) => (
+                      <button
+                        key={preset.expr}
+                        type="button"
+                        disabled={isAnalyzing}
+                        onClick={() => handleInterpretNaturalLanguage(preset.expr)}
+                        className={cn(
+                          "rounded-md border px-2 py-0.5 font-mono-num text-[10px] font-medium transition hover:shadow-sm disabled:opacity-60",
+                          preset.kind === "bug"
+                            ? "border-[#F4C1A5] bg-[#FFF2EA] text-[#D95D24]"
+                            : "border-[#A7DEC9] bg-[#E9F7F2] text-[#0F8A65]"
+                        )}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
                   </div>
                   {parseError && <p className="mt-1 text-[11px] font-medium text-[#DC2626]">{parseError}</p>}
                 </div>
