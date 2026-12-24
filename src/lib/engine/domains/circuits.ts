@@ -154,5 +154,5 @@ export const circuitsDomain: DomainDefinition = {
     return `With ${input.label}, your model predicts ${studentOutput.toFixed(2)} A drawn from the battery, while reality pushes ${truthOutput.toFixed(2)} A (${ratio}× more flow!).`;
   },
   getTextbookNote: (input, truthOutput) =>
-    `At ${input.label}, series intuition fails completely — even without a textbook shortcut, compare this directly to your household outlet.`,
+    `At ${input.label} (real current ${truthOutput.toFixed(2)} A), series intuition fails completely — compare directly to your household outlet.`,
 };

@@ -69,7 +69,7 @@ function tokenize(input: string): Token[] {
     }
 
     if ((ch >= "0" && ch <= "9") || (ch === "." && input[i + 1] >= "0" && input[i + 1] <= "9")) {
-      let start = i;
+      const start = i;
       let dotCount = 0;
       while (i < input.length && ((input[i] >= "0" && input[i] <= "9") || input[i] === ".")) {
         if (input[i] === ".") dotCount++;
