@@ -46,17 +46,19 @@ export function EvalLabView() {
             </span>
           </div>
           <h2 className="mt-1.5 font-display text-xl font-bold text-[#16161A]">
-            Quantitative Evaluation Lab
+            Live Diagnostic Benchmarks
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-[#4A4A55]">
-            Simulates {report.totalTrials} seeded student episodes comparing <strong>Falsify</strong> (max-disagreement counterexample synthesis) against Random Binary Probing and Textbook-Only surface checks under realistic slip (9–12%) and lucky-guess (8%) noise.
+          <p className="mt-1 max-w-xl text-sm text-[#4A4A55]">
+            Runs {report.totalTrials} simulated students locally to compare Falsify against random quizzes and textbook checks.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex items-center gap-1.5 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-2.5 py-1.5 text-xs">
+          <label htmlFor="eval-trials-select" className="flex items-center gap-1.5 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-2.5 py-1.5 text-xs">
             <span className="text-[#70707C]">Trials</span>
             <select
+              id="eval-trials-select"
+              name="trials"
               value={trials}
               onChange={(e) => {
                 const v = Number(e.target.value);
@@ -72,9 +74,11 @@ export function EvalLabView() {
             </select>
           </label>
 
-          <label className="flex items-center gap-1.5 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-2.5 py-1.5 text-xs">
+          <label htmlFor="eval-seed-input" className="flex items-center gap-1.5 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-2.5 py-1.5 text-xs">
             <span className="text-[#70707C]">Seed</span>
             <input
+              id="eval-seed-input"
+              name="seed"
               type="number"
               value={seed}
               onChange={(e) => setSeed(Number(e.target.value) || 0)}

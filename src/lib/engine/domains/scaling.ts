@@ -27,6 +27,9 @@ for (const k of [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4]) {
 export const scalingDomain: DomainDefinition = {
   id: "scaling",
   title: "Area & Dimensional Scaling",
+  studentTitle: "Double-Size Pizza Paradox",
+  hookQuestion: "You double every side of a blueprint (or a pizza's width). How much more area do you actually get?",
+  iconKey: "scaling",
   shortTitle: "Scaling",
   subtitle: "Why doubling a blueprint's side length does not double the paint you need.",
   subject: "Geometry",
@@ -52,6 +55,7 @@ export const scalingDomain: DomainDefinition = {
     {
       id: "linear_scaling",
       label: "Linear Scaling (Perimeter Confusion)",
+      studentLabel: "2× the width → 2× the area",
       shortFormula: "k · A₀",
       plainEnglish: "Doubling the side length doubles the area (area scales by k).",
       isCanonical: false,
@@ -66,6 +70,7 @@ export const scalingDomain: DomainDefinition = {
     {
       id: "additive_scaling",
       label: "Additive Bump",
+      studentLabel: "Each +1× scale adds a fixed slice",
       shortFormula: "A₀ + 2·(k − 1)·A₀",
       plainEnglish: "Each +1 increase in scale factor adds a fixed slice of area.",
       isCanonical: false,
@@ -80,6 +85,7 @@ export const scalingDomain: DomainDefinition = {
     {
       id: "cubic_scaling",
       label: "Cubic Over-Scaling (Volume Confusion)",
+      studentLabel: "Area jumps by the cube (2× → 8×)",
       shortFormula: "k³ · A₀",
       plainEnglish: "Scaling a shape multiplies its area by k³.",
       isCanonical: false,
@@ -94,6 +100,7 @@ export const scalingDomain: DomainDefinition = {
     {
       id: "constant_area",
       label: "Fixed Area (Shape Conservation)",
+      studentLabel: "Area stays the same when you scale",
       shortFormula: "A₀",
       plainEnglish: "Stretching proportionally preserves the original area.",
       isCanonical: false,
@@ -108,6 +115,7 @@ export const scalingDomain: DomainDefinition = {
     {
       id: "canonical_quadratic",
       label: "Quadratic Area Law (Canonical)",
+      studentLabel: "2× the width → 4× the area (k²)",
       shortFormula: "k² · A₀",
       plainEnglish: "Scaling all linear dimensions by k multiplies area by k².",
       isCanonical: true,

@@ -12,17 +12,20 @@ import { AiSettingsModal, type ClientAiSettings } from "./AiSettingsModal";
 import { EvalLabView } from "./EvalLabView";
 import { HeaderBar, type ActiveTab } from "./HeaderBar";
 import { KnowledgeGraphView } from "./KnowledgeGraphView";
-import { MicroworldStudio } from "./MicroworldStudio";
+import { MicroworldStudio, type StudioBeat } from "./MicroworldStudio";
+import { ResearchBriefModal } from "./ResearchBriefModal";
 
 const STORAGE_KEY = "falsify_knowledge_graph_v1";
 
 export function FalsifyApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("studio");
   const [domainId, setDomainId] = useState<MicroworldId>("bayes");
+  const [beat, setBeat] = useState<StudioBeat>("bet");
   const [graphState, setGraphState] = useState<KnowledgeGraphState>(() => createInitialGraphState());
   const [hydrated, setHydrated] = useState(false);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [researchOpen, setResearchOpen] = useState(false);
   const [aiSettings, setAiSettings] = useState<ClientAiSettings>({
     enabled: false,
     provider: "openai",
@@ -31,7 +34,6 @@ export function FalsifyApp() {
   });
   const [demoBanner, setDemoBanner] = useState<string | null>(null);
 
-  // Hydration-safe localStorage restore
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -75,26 +77,43 @@ export function FalsifyApp() {
     setGraphState((prev) => applyMicroworldUpdate(prev, id, update));
   };
 
+  const handleSelectDomain = (id: MicroworldId, startBeat: StudioBeat = "bet") => {
+    setDomainId(id);
+    setBeat(startBeat);
+    setDemoBanner(null);
+  };
+
+  const handleNextParadox = () => {
+    const idx = DOMAIN_LIST.findIndex((d) => d.id === domainId);
+    const ordered = [...DOMAIN_LIST.slice(idx + 1), ...DOMAIN_LIST.slice(0, idx)];
+    const nextUnmastered = ordered.find((d) => !graphState[d.id]?.verified) ?? ordered[0];
+    if (nextUnmastered) {
+      handleSelectDomain(nextUnmastered.id, "bet");
+    }
+  };
+
   const handleLaunchJudgeDemo = () => {
     setActiveTab("studio");
     setDomainId("bayes");
+    setBeat("clash");
     setGraphState((prev) =>
       applyMicroworldUpdate(prev, "bayes", {
         surfacePass: true,
         structuralMastery: 35,
-        confidence: 90,
+        confidence: 85,
         illusionCaught: true,
         misconceptionTag: "Inverse Probability / Base-Rate Fallacy",
         verified: false,
       })
     );
     setDemoBanner(
-      "Toggle 'Textbook Trap ✓' (50% base rate hides the bug completely!) vs 'Counterexample ✗' (1% base rate exposes an 81.7-pt error). Then click 'Repair & Verify', check 'Causal Knowledge Graph', and run 'Evaluation Lab'."
+      "A 90% accurate test just failed on a 1% rare disease (only 8.3% real chance!). Click 'See Why Homework Missed This ✓', then 'Fix My Mental Model'!"
     );
   };
 
   const handleReset = () => {
     setGraphState(createInitialGraphState());
+    setBeat("bet");
     setDemoBanner(null);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -104,7 +123,7 @@ export function FalsifyApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F8F6F1]">
       <HeaderBar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -113,22 +132,24 @@ export function FalsifyApp() {
         illusionsCaught={illusionsCaught}
         aiEnabled={aiSettings.enabled && Boolean(aiSettings.apiKey)}
         onLaunchDemo={handleLaunchJudgeDemo}
+        onOpenResearch={() => setResearchOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
         onResetProgress={handleReset}
       />
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6">
+      <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 py-5 sm:px-6">
         {activeTab === "studio" && (
           <MicroworldStudio
             domainId={domainId}
-            onSelectDomain={(id) => {
-              setDomainId(id);
-              setDemoBanner(null);
-            }}
+            beat={beat}
+            onBeatChange={setBeat}
+            onSelectDomain={handleSelectDomain}
+            onNextParadox={handleNextParadox}
             graphState={graphState}
             aiSettings={aiSettings}
             onRecordResult={handleRecordResult}
             onGoToGraph={() => setActiveTab("graph")}
+            onLaunchDemo={handleLaunchJudgeDemo}
             demoBanner={demoBanner}
             onDismissDemoBanner={() => setDemoBanner(null)}
           />
@@ -139,6 +160,7 @@ export function FalsifyApp() {
             graphState={graphState}
             onLaunchMicroworld={(id) => {
               setDomainId(id);
+              setBeat(graphState[id]?.verified ? "transfer" : "bet");
               setActiveTab("studio");
             }}
           />
@@ -148,12 +170,12 @@ export function FalsifyApp() {
       </main>
 
       <footer className="border-t border-[#E4E0D8] bg-[#FCFBF8] px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] text-[#70707C]">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-2 text-[11px] text-[#70707C]">
           <span>
-            <strong className="text-[#16161A]">Falsify</strong> · Adversarial Counterexample Microworlds · Built for ConstructEd 2026
+            <strong className="text-[#16161A]">Falsify</strong> · Interactive Counterexample Labs · ConstructEd 2026
           </span>
           <span className="font-mono-num">
-            Deterministic Neuro-Symbolic Engine · Safe Recursive-Descent Parser · 0 API Key Required
+            Zero-Key Deterministic Engine · Optional AI SDK v6
           </span>
         </div>
       </footer>
@@ -163,6 +185,12 @@ export function FalsifyApp() {
         settings={aiSettings}
         onClose={() => setSettingsOpen(false)}
         onSave={setAiSettings}
+      />
+
+      <ResearchBriefModal
+        open={researchOpen}
+        onClose={() => setResearchOpen(false)}
+        onOpenBenchmarks={() => setActiveTab("eval")}
       />
     </div>
   );

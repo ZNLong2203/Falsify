@@ -28,6 +28,9 @@ for (const m of [-3, -2, -1, 0, 1, 2, 3]) {
 export const linearDomain: DomainDefinition = {
   id: "linear",
   title: "Slope-Intercept Invariance",
+  studentTitle: "The Crossing Lines Trap",
+  hookQuestion: "If a line has a slope m and starting height b, how do m, x, and b combine to give its height y?",
+  iconKey: "trending",
   shortTitle: "Linear",
   subtitle: "Why a steeper line is NOT always higher — and why proportional shortcuts collapse off-origin.",
   subject: "Algebra I",
@@ -55,6 +58,7 @@ export const linearDomain: DomainDefinition = {
     {
       id: "origin_proportional",
       label: "Origin-Only Proportionality (Ignores b)",
+      studentLabel: "Just multiply slope by x (ignore b)",
       shortFormula: "m · x",
       plainEnglish: "Output is just slope times x; the starting offset doesn't shift the value.",
       isCanonical: false,
@@ -69,6 +73,7 @@ export const linearDomain: DomainDefinition = {
     {
       id: "swapped_params",
       label: "Swapped Slope & Intercept",
+      studentLabel: "Multiply start height b by x, add m",
       shortFormula: "b · x + m",
       plainEnglish: "Multiply the constant b by x and add m at the end.",
       isCanonical: false,
@@ -83,6 +88,7 @@ export const linearDomain: DomainDefinition = {
     {
       id: "sign_blind_slope",
       label: "Sign-Blind Slope (Always Rising)",
+      studentLabel: "Steepness always pulls the line upward",
       shortFormula: "|m| · x + b",
       plainEnglish: "Slope measures steepness magnitude, so positive x always raises y.",
       isCanonical: false,
@@ -97,6 +103,7 @@ export const linearDomain: DomainDefinition = {
     {
       id: "flat_intercept",
       label: "Additive Only (Ignores Slope Scaling)",
+      studentLabel: "Just add slope, x, and b together",
       shortFormula: "m + x + b",
       plainEnglish: "Just add slope, x, and intercept together.",
       isCanonical: false,
@@ -111,6 +118,7 @@ export const linearDomain: DomainDefinition = {
     {
       id: "canonical_linear",
       label: "Affine Linear Law (Canonical)",
+      studentLabel: "Start at b, step by m for each unit x",
       shortFormula: "m · x + b",
       plainEnglish: "Start at intercept b, then add m for every unit step in x.",
       isCanonical: true,

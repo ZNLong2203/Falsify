@@ -7,9 +7,16 @@ interface CanvasProps {
   studentEval: (params: Record<string, number>) => number;
   truthEval: (params: Record<string, number>) => number;
   isDivergent: boolean;
+  revealed?: boolean;
 }
 
-export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: CanvasProps) {
+export function LinearCanvas({
+  params,
+  studentEval,
+  truthEval,
+  isDivergent,
+  revealed = true,
+}: CanvasProps) {
   const m = params.m ?? -2;
   const b = params.b ?? 6;
   const focusX = params.x ?? 2;
@@ -24,7 +31,6 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
   const xMin = -4;
   const xMax = 4;
 
-  // Dynamic y range covering both lines at endpoints
   const xs = [-4, -2, 0, 2, 4];
   const ys: number[] = [-4, 12];
   for (const xi of xs) {
@@ -127,7 +133,7 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
         })}
 
         {/* Divergence connector at active x */}
-        {isDivergent && Number.isFinite(focusStudentY) && (
+        {revealed && isDivergent && Number.isFinite(focusStudentY) && (
           <line
             x1={px}
             y1={pyTruth}
@@ -140,8 +146,10 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
           />
         )}
 
-        {/* Truth Curve (Emerald) */}
-        <path d={truthPath} fill="none" stroke="#0F8A65" strokeWidth={3} strokeLinecap="round" />
+        {/* Truth Curve (Emerald — hidden until revealed) */}
+        {revealed && (
+          <path d={truthPath} fill="none" stroke="#0F8A65" strokeWidth={3} strokeLinecap="round" />
+        )}
 
         {/* Student Rule Curve (Amber dashed) */}
         <path
@@ -154,22 +162,35 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
         />
 
         {/* Active points */}
-        <circle cx={px} cy={pyTruth} r={6} fill="#0F8A65" stroke="#FFFFFF" strokeWidth={2} />
+        {revealed && (
+          <circle cx={px} cy={pyTruth} r={6} fill="#0F8A65" stroke="#FFFFFF" strokeWidth={2} />
+        )}
         {Number.isFinite(focusStudentY) && (
           <circle cx={px} cy={pyStudent} r={6} fill="#D95D24" stroke="#FFFFFF" strokeWidth={2} />
         )}
 
         {/* Legend pill */}
         <g transform="translate(64, 10)">
-          <rect width="268" height="24" rx={6} fill="#FFFFFF" stroke="#E4E0D8" />
-          <line x1="12" y1="12" x2="30" y2="12" stroke="#0F8A65" strokeWidth={3} />
-          <text x="36" y="16" className="fill-[#0F8A65] text-[10px] font-semibold">
-            Reality: {m}x + {b}
-          </text>
-          <line x1="146" y1="12" x2="164" y2="12" stroke="#D95D24" strokeWidth={3} strokeDasharray="4 3" />
-          <text x="170" y="16" className="fill-[#D95D24] text-[10px] font-semibold">
-            Your Rule
-          </text>
+          <rect width={revealed ? 268 : 226} height="24" rx={6} fill="#FFFFFF" stroke="#E4E0D8" />
+          {revealed ? (
+            <>
+              <line x1="12" y1="12" x2="30" y2="12" stroke="#0F8A65" strokeWidth={3} />
+              <text x="36" y="16" className="fill-[#0F8A65] text-[10px] font-semibold">
+                Reality: {m}x + {b}
+              </text>
+              <line x1="146" y1="12" x2="164" y2="12" stroke="#D95D24" strokeWidth={3} strokeDasharray="4 3" />
+              <text x="170" y="16" className="fill-[#D95D24] text-[10px] font-semibold">
+                Your Bet
+              </text>
+            </>
+          ) : (
+            <>
+              <line x1="12" y1="12" x2="30" y2="12" stroke="#D95D24" strokeWidth={3} strokeDasharray="4 3" />
+              <text x="36" y="16" className="fill-[#D95D24] text-[10px] font-semibold">
+                Your Bet (Reality line locked)
+              </text>
+            </>
+          )}
         </g>
 
         {/* Active delta readout */}
@@ -179,7 +200,9 @@ export function LinearCanvas({ params, studentEval, truthEval, isDivergent }: Ca
           textAnchor="end"
           className="fill-[#4A4A55] font-mono-num text-[11px] font-medium"
         >
-          at x = {focusX}: Δ = {Math.abs(focusTruthY - focusStudentY).toFixed(1)}
+          {revealed
+            ? `at x = ${focusX}: Δ = ${Math.abs(focusTruthY - focusStudentY).toFixed(1)}`
+            : `m = ${m}, b = ${b} · x = ${focusX}`}
         </text>
       </svg>
     </div>

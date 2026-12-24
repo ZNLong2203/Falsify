@@ -37,6 +37,9 @@ for (const p of [1, 2, 5, 10, 20, 30, 50]) {
 export const bayesDomain: DomainDefinition = {
   id: "bayes",
   title: "Bayesian Base-Rate Reasoning",
+  studentTitle: "The 90% Test Paradox",
+  hookQuestion: "A 90%-accurate test comes back POSITIVE for a 1% rare condition. What's the real chance you have it?",
+  iconKey: "activity",
   shortTitle: "Bayes",
   subtitle: "Why a 90%-accurate medical test can be WRONG 92% of the time on a rare condition.",
   subject: "Statistics",
@@ -64,6 +67,7 @@ export const bayesDomain: DomainDefinition = {
     {
       id: "ignore_base_rate",
       label: "Base-Rate Neglect (Accuracy = Posterior)",
+      studentLabel: "About 90% — trust the test's accuracy",
       shortFormula: "s",
       plainEnglish: "If a test is 90% accurate and comes back positive, you have a 90% chance of having it.",
       isCanonical: false,
@@ -78,6 +82,7 @@ export const bayesDomain: DomainDefinition = {
     {
       id: "simple_average",
       label: "Split-the-Difference Heuristic",
+      studentLabel: "Average the base rate and test accuracy",
       shortFormula: "(p + s) / 2",
       plainEnglish: "Average the population prevalence and the test accuracy.",
       isCanonical: false,
@@ -92,6 +97,7 @@ export const bayesDomain: DomainDefinition = {
     {
       id: "unnormalized_joint",
       label: "Unnormalized Joint Product",
+      studentLabel: "Multiply base rate × test sensitivity",
       shortFormula: "(p · s) / 100",
       plainEnglish: "Multiply base rate by sensitivity, forgetting to divide by all positive tests.",
       isCanonical: false,
@@ -106,6 +112,7 @@ export const bayesDomain: DomainDefinition = {
     {
       id: "canonical_bayes",
       label: "Bayes' Theorem (Canonical)",
+      studentLabel: "Compare true positives to all positives",
       shortFormula: "s·p / [s·p + (100−c)·(100−p)]",
       plainEnglish: "Compare true positives against all positives (true + false) in natural frequencies.",
       isCanonical: true,

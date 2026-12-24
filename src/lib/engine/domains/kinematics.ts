@@ -30,6 +30,9 @@ for (const v0 of [0, 2, 4, 6]) {
 export const kinematicsDomain: DomainDefinition = {
   id: "kinematics",
   title: "Newtonian Force & Motion",
+  studentTitle: "Frictionless Ice Puck",
+  hookQuestion: "A hockey puck slides on frictionless ice at 4 m/s, then you stop pushing (F = 0). What happens next?",
+  iconKey: "gauge",
   shortTitle: "Kinematics",
   subtitle: "Inspired by the Force Concept Inventory: what happens to a sliding puck when the push stops?",
   subject: "Physics",
@@ -59,6 +62,7 @@ export const kinematicsDomain: DomainDefinition = {
     {
       id: "aristotelian_impetus",
       label: "Aristotelian Impetus (No Force = Stop)",
+      studentLabel: "No push? It stops immediately",
       shortFormula: "(F / m) · t",
       plainEnglish: "Motion requires a continuous force; if F = 0, the object stays put.",
       isCanonical: false,
@@ -73,6 +77,7 @@ export const kinematicsDomain: DomainDefinition = {
     {
       id: "linear_distance_under_force",
       label: "Linear Speed Assumption (Misses ½t²)",
+      studentLabel: "Steady push adds steady fixed speed",
       shortFormula: "v₀·t + (F / m)·t",
       plainEnglish: "A constant force adds a steady constant velocity, so distance grows linearly with t.",
       isCanonical: false,
@@ -87,6 +92,7 @@ export const kinematicsDomain: DomainDefinition = {
     {
       id: "heavier_moves_faster",
       label: "Heavy Moves Faster (Multiplies by m)",
+      studentLabel: "Heavier pucks speed up faster",
       shortFormula: "v₀·t + ½·(F·m)·t²",
       plainEnglish: "More mass adds more momentum push, making the object accelerate faster.",
       isCanonical: false,
@@ -101,6 +107,7 @@ export const kinematicsDomain: DomainDefinition = {
     {
       id: "canonical_newton",
       label: "Newtonian Kinematics (Canonical)",
+      studentLabel: "It keeps coasting; force accelerates it",
       shortFormula: "v₀·t + ½·(F/m)·t²",
       plainEnglish: "Velocity persists without force; net force accelerates at a = F/m, curving position quadratically.",
       isCanonical: true,

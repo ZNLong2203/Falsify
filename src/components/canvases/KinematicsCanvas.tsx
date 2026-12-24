@@ -2,15 +2,23 @@
 
 import React, { useEffect, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { LockedOverlay } from "./LockedOverlay";
 
 interface CanvasProps {
   params: Record<string, number>;
   studentEval: (params: Record<string, number>) => number;
   truthEval: (params: Record<string, number>) => number;
   isDivergent: boolean;
+  revealed?: boolean;
 }
 
-export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }: CanvasProps) {
+export function KinematicsCanvas({
+  params,
+  studentEval,
+  truthEval,
+  isDivergent,
+  revealed = true,
+}: CanvasProps) {
   const targetT = Math.max(0.5, params.t ?? 3);
   const v0 = params.v0 ?? 4;
   const F = params.F ?? 0;
@@ -18,7 +26,6 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
   const [simT, setSimT] = useState(targetT);
   const [playing, setPlaying] = useState(false);
 
-  // Sync scrub time when switching cases
   useEffect(() => {
     setPlaying(false);
     setSimT(targetT);
@@ -67,7 +74,6 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
 
   const truthX = mapPos(truthPos);
   const studentX = mapPos(studentPos);
-
   const forceArrowLen = Math.max(-36, Math.min(36, F * 4.5));
 
   return (
@@ -79,51 +85,55 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
         aria-label="Split-reality dual-track physics simulation"
       >
         {/* Track 1: Reality (Emerald) */}
-        <text x="24" y="42" className="fill-[#0F8A65] text-[11px] font-semibold uppercase tracking-wider">
-          Reality (Newtonian Ice Track)
-        </text>
-        <text x="576" y="42" textAnchor="end" className="fill-[#0F8A65] font-mono-num text-[11px] font-semibold">
-          x = {truthPos.toFixed(1)} m
-        </text>
-        <line x1={trackLeft} y1="80" x2={trackRight} y2="80" stroke="#0F8A65" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />
-        <line x1={trackLeft} y1="62" x2={trackLeft} y2="98" stroke="#16161A" strokeOpacity={0.35} strokeDasharray="3 3" />
-
-        {/* Ghost trail for Newtonian puck */}
-        <line x1={trackLeft} y1="80" x2={truthX} y2="80" stroke="#0F8A65" strokeWidth={3} strokeOpacity={0.6} />
-        <circle cx={truthX} cy="80" r={14} fill="#0F8A65" stroke="#FFFFFF" strokeWidth={2.5} />
-        <text x={truthX} y="84" textAnchor="middle" className="fill-white text-[9px] font-bold">
-          R
-        </text>
-
-        {/* Net force vector */}
-        {Math.abs(F) > 0 && (
-          <g>
-            <line
-              x1={truthX}
-              y1="56"
-              x2={truthX + forceArrowLen}
-              y2="56"
-              stroke="#0E7490"
-              strokeWidth={2.5}
-            />
-            <text
-              x={truthX + forceArrowLen / 2}
-              y="49"
-              textAnchor="middle"
-              className="fill-[#0E7490] font-mono-num text-[9px] font-semibold"
-            >
-              F={F}N
+        {revealed ? (
+          <>
+            <text x="24" y="42" className="fill-[#0F8A65] text-[11px] font-semibold uppercase tracking-wider">
+              Reality (Newtonian Ice Track)
             </text>
-          </g>
-        )}
-        {F === 0 && (
-          <text x={truthX} y="56" textAnchor="middle" className="fill-[#0E7490] font-mono-num text-[9px] font-semibold">
-            F = 0 N (coasting)
-          </text>
+            <text x="576" y="42" textAnchor="end" className="fill-[#0F8A65] font-mono-num text-[11px] font-semibold">
+              x = {truthPos.toFixed(1)} m
+            </text>
+            <line x1={trackLeft} y1="80" x2={trackRight} y2="80" stroke="#0F8A65" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />
+            <line x1={trackLeft} y1="62" x2={trackLeft} y2="98" stroke="#16161A" strokeOpacity={0.35} strokeDasharray="3 3" />
+
+            <line x1={trackLeft} y1="80" x2={truthX} y2="80" stroke="#0F8A65" strokeWidth={3} strokeOpacity={0.6} />
+            <circle cx={truthX} cy="80" r={14} fill="#0F8A65" stroke="#FFFFFF" strokeWidth={2.5} />
+            <text x={truthX} y="84" textAnchor="middle" className="fill-white text-[9px] font-bold">
+              R
+            </text>
+
+            {Math.abs(F) > 0 && (
+              <g>
+                <line x1={truthX} y1="56" x2={truthX + forceArrowLen} y2="56" stroke="#0E7490" strokeWidth={2.5} />
+                <text
+                  x={truthX + forceArrowLen / 2}
+                  y="49"
+                  textAnchor="middle"
+                  className="fill-[#0E7490] font-mono-num text-[9px] font-semibold"
+                >
+                  F={F}N
+                </text>
+              </g>
+            )}
+            {F === 0 && (
+              <text x={truthX} y="56" textAnchor="middle" className="fill-[#0E7490] font-mono-num text-[9px] font-semibold">
+                F = 0 N (coasting)
+              </text>
+            )}
+          </>
+        ) : (
+          <LockedOverlay
+            x={24}
+            y={18}
+            width={552}
+            height={92}
+            title="Real Physics Track Locked"
+            subtitle="Press Lock In & Stress-Test to launch both pucks"
+          />
         )}
 
         {/* Clash gap connector (drawn before text labels so it never strikes through copy) */}
-        {isDivergent && Math.abs(truthX - studentX) > 6 && (
+        {revealed && isDivergent && Math.abs(truthX - studentX) > 6 && (
           <line
             x1={truthX}
             y1="94"
@@ -139,7 +149,7 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
         {/* Track 2: Student Ghost Model (Amber) */}
         <rect x="20" y="124" width="234" height="19" rx={4} fill="#FCFBF8" fillOpacity={0.94} />
         <text x="24" y="137" className="fill-[#D95D24] text-[11px] font-semibold uppercase tracking-wider">
-          Your Rule (Ghost Prediction Track)
+          Your Bet (Ghost Prediction Track)
         </text>
         <text x="576" y="137" textAnchor="end" className="fill-[#D95D24] font-mono-num text-[11px] font-semibold">
           x = {studentPos.toFixed(1)} m
@@ -147,15 +157,7 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
         <line x1={trackLeft} y1="176" x2={trackRight} y2="176" stroke="#D95D24" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
         <line x1={trackLeft} y1="158" x2={trackLeft} y2="194" stroke="#16161A" strokeOpacity={0.35} strokeDasharray="3 3" />
 
-        <line
-          x1={trackLeft}
-          y1="176"
-          x2={studentX}
-          y2="176"
-          stroke="#D95D24"
-          strokeWidth={3}
-          strokeDasharray="6 4"
-        />
+        <line x1={trackLeft} y1="176" x2={studentX} y2="176" stroke="#D95D24" strokeWidth={3} strokeDasharray="6 4" />
         <circle
           cx={studentX}
           cy="176"
@@ -169,12 +171,12 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
           Y
         </text>
 
-        {/* Gap readout badge */}
-        {isDivergent && Math.abs(truthX - studentX) > 6 && (
+        {/* Gap readout badge (right-aligned for generous spacing from left params) */}
+        {revealed && isDivergent && Math.abs(truthX - studentX) > 6 && (
           <g>
-            <rect x="206" y="206" width="188" height="24" rx={6} fill="#FEF2F2" stroke="#FECACA" />
+            <rect x="388" y="206" width="188" height="24" rx={6} fill="#FEF2F2" stroke="#FECACA" />
             <text
-              x="300"
+              x="482"
               y="222"
               textAnchor="middle"
               className="fill-[#DC2626] font-mono-num text-[11px] font-semibold"
@@ -185,51 +187,53 @@ export function KinematicsCanvas({ params, studentEval, truthEval, isDivergent }
         )}
 
         <text x="24" y="222" className="fill-[#70707C] font-mono-num text-[10px]">
-          v₀ = {v0} m/s · m = {params.m ?? 2} kg
+          v₀ = {v0} m/s · F = {F} N · m = {params.m ?? 2} kg
         </text>
       </svg>
 
-      {/* Playback controls */}
-      <div className="flex items-center gap-3 rounded-lg border border-[#E4E0D8] bg-[#FFFFFF] px-3 py-2">
-        <button
-          type="button"
-          onClick={() => {
-            if (simT >= targetT - 0.05) setSimT(0);
-            setPlaying((p) => !p);
-          }}
-          className="inline-flex items-center gap-1.5 rounded-md bg-[#16161A] px-2.5 py-1 text-xs font-medium text-white transition hover:bg-[#2c2c34]"
-        >
-          {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-          {playing ? "Pause" : "Launch Pucks"}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setPlaying(false);
-            setSimT(0);
-          }}
-          className="rounded-md border border-[#E4E0D8] p-1 text-[#4A4A55] hover:bg-[#F1EDE5]"
-          aria-label="Reset simulation time"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={targetT}
-          step={0.05}
-          value={simT}
-          onChange={(e) => {
-            setPlaying(false);
-            setSimT(Number(e.target.value));
-          }}
-          className="scientific-slider flex-1"
-          aria-label="Simulation time"
-        />
-        <span className="font-mono-num min-w-[68px] text-right text-xs text-[#4A4A55]">
-          t = {simT.toFixed(1)}s
-        </span>
-      </div>
+      {/* Playback controls (shown once revealed) */}
+      {revealed && (
+        <div className="flex items-center gap-3 rounded-lg border border-[#E4E0D8] bg-[#FFFFFF] px-3 py-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (simT >= targetT - 0.05) setSimT(0);
+              setPlaying((p) => !p);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#16161A] px-2.5 py-1 text-xs font-medium text-white transition hover:bg-[#2c2c34]"
+          >
+            {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {playing ? "Pause" : "Launch Pucks"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPlaying(false);
+              setSimT(0);
+            }}
+            className="rounded-md border border-[#E4E0D8] p-1 text-[#4A4A55] hover:bg-[#F1EDE5]"
+            aria-label="Reset simulation time"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={targetT}
+            step={0.05}
+            value={simT}
+            onChange={(e) => {
+              setPlaying(false);
+              setSimT(Number(e.target.value));
+            }}
+            className="scientific-slider flex-1"
+            aria-label="Simulation time"
+          />
+          <span className="font-mono-num min-w-[68px] text-right text-xs text-[#4A4A55]">
+            t = {simT.toFixed(1)}s
+          </span>
+        </div>
+      )}
     </div>
   );
 }

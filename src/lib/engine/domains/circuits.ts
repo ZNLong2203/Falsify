@@ -28,6 +28,9 @@ for (const V of [6, 9, 12, 18, 24]) {
 export const circuitsDomain: DomainDefinition = {
   id: "circuits",
   title: "Parallel DC Circuits",
+  studentTitle: "The Extra-Bulb Paradox",
+  hookQuestion: "You wire a second bulb in parallel to the same 12 V battery. Does total current drop, stay the same, or jump?",
+  iconKey: "zap",
   shortTitle: "Circuits",
   subtitle: "Why adding a second parallel bulb makes the battery push MORE current, not less.",
   subject: "Physics / EE",
@@ -55,6 +58,7 @@ export const circuitsDomain: DomainDefinition = {
     {
       id: "parallel_adds_resistance",
       label: "Series Rule Applied to Parallel (R₁ + R₂)",
+      studentLabel: "Drops — extra bulb adds resistance",
       shortFormula: "V / (R₁ + R₂)",
       plainEnglish: "Adding another resistor in parallel adds more resistance, cutting total current.",
       isCanonical: false,
@@ -69,6 +73,7 @@ export const circuitsDomain: DomainDefinition = {
     {
       id: "parallel_averages_resistance",
       label: "Average Resistance Shortcut",
+      studentLabel: "Acts like the average of both bulbs",
       shortFormula: "V / ((R₁ + R₂) / 2)",
       plainEnglish: "Two parallel resistors behave like the average of their resistances.",
       isCanonical: false,
@@ -83,6 +88,7 @@ export const circuitsDomain: DomainDefinition = {
     {
       id: "constant_current_source",
       label: "Fixed Battery Current (Splits Only)",
+      studentLabel: "Stays the same — battery splits current",
       shortFormula: "V / R₁",
       plainEnglish: "A battery always supplies one fixed current (set by R₁), ignoring the new branch.",
       isCanonical: false,
@@ -97,6 +103,7 @@ export const circuitsDomain: DomainDefinition = {
     {
       id: "canonical_parallel",
       label: "Parallel Conductance Law (Canonical)",
+      studentLabel: "Jumps — each branch pulls full current",
       shortFormula: "V · (1/R₁ + 1/R₂)",
       plainEnglish: "Each branch independently draws I_k = V / R_k, so total battery current adds up.",
       isCanonical: true,

@@ -92,11 +92,13 @@ export function AiSettingsModal({ open, settings, onClose, onSave }: AiSettingsM
           {draft.enabled && (
             <div className="space-y-3 rounded-xl border border-[#E4E0D8] bg-[#FCFBF8] p-4">
               <div className="grid grid-cols-2 gap-3">
-                <label className="block">
+                <label htmlFor="ai-provider-select" className="block">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4A4A55]">
                     Provider
                   </span>
                   <select
+                    id="ai-provider-select"
+                    name="provider"
                     value={draft.provider}
                     onChange={(e) => {
                       const provider = e.target.value as "openai" | "google";
@@ -113,11 +115,13 @@ export function AiSettingsModal({ open, settings, onClose, onSave }: AiSettingsM
                   </select>
                 </label>
 
-                <label className="block">
+                <label htmlFor="ai-model-input" className="block">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4A4A55]">
                     Model ID
                   </span>
                   <input
+                    id="ai-model-input"
+                    name="model"
                     type="text"
                     value={draft.model}
                     onChange={(e) => setDraft((d) => ({ ...d, model: e.target.value }))}
@@ -127,11 +131,13 @@ export function AiSettingsModal({ open, settings, onClose, onSave }: AiSettingsM
                 </label>
               </div>
 
-              <label className="block">
+              <label htmlFor="ai-key-input" className="block">
                 <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4A4A55]">
                   API Key (kept only in memory)
                 </span>
                 <input
+                  id="ai-key-input"
+                  name="apiKey"
                   type="password"
                   value={draft.apiKey}
                   onChange={(e) => setDraft((d) => ({ ...d, apiKey: e.target.value }))}

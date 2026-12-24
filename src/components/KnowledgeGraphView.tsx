@@ -49,15 +49,17 @@ export function KnowledgeGraphView({ graphState, onLaunchMicroworld }: Knowledge
             <span className="font-mono-num text-xs text-[#70707C]">12 nodes · 15 causal edges</span>
           </div>
           <h2 className="mt-1.5 font-display text-xl font-bold text-[#16161A]">
-            Causal Knowledge Graph &amp; Backwards Root-Cause Trace
+            Concept Map &amp; Root-Cause Trace
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-[#4A4A55]">
-            Click any concept — especially a capstone college-readiness node — to trace backwards along prerequisite invariants and locate the earliest unverified mental model.
+          <p className="mt-1 max-w-xl text-sm text-[#4A4A55]">
+            Click any concept to trace backwards and find the foundation behind it.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-3 py-2 text-xs font-medium text-[#16161A]">
+        <label htmlFor="toggle-root-trace" className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E4E0D8] bg-[#FCFBF8] px-3 py-2 text-xs font-medium text-[#16161A]">
           <input
+            id="toggle-root-trace"
+            name="showRootTrace"
             type="checkbox"
             checked={showRootTrace}
             onChange={(e) => setShowRootTrace(e.target.checked)}

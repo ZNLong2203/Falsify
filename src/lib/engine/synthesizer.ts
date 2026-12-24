@@ -189,7 +189,7 @@ export function synthesizeCounterexample(
 
   const diagnosis = matchedHypothesis
     ? matchedHypothesis.explanationOnClash
-    : `Your rule diverged from reality on ${failedCount} of ${testedCount} stress-test cases (${structuralSurvivalScore}% structural survival). Compare the amber prediction against the emerald simulation below.`;
+    : `Your rule diverged from reality on ${failedCount} of ${testedCount} stress-test cases (${structuralSurvivalScore}% structural survival). Compare the amber prediction against the emerald simulation.`;
 
   const socraticPrompt = matchedHypothesis
     ? matchedHypothesis.socraticHint

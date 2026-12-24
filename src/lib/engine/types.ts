@@ -19,9 +19,12 @@ export interface DomainInput {
   isTextbookStyle?: boolean;
 }
 
+export type DomainIconKey = "activity" | "scaling" | "gauge" | "zap" | "trending";
+
 export interface Hypothesis {
   id: string;
   label: string;
+  studentLabel: string;
   shortFormula: string;
   plainEnglish: string;
   isCanonical: boolean;
@@ -88,6 +91,9 @@ export interface NaturalLanguagePattern {
 export interface DomainDefinition {
   id: MicroworldId;
   title: string;
+  studentTitle: string;
+  hookQuestion: string;
+  iconKey: DomainIconKey;
   shortTitle: string;
   subtitle: string;
   subject: string;
